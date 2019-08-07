@@ -70,6 +70,21 @@ Add for Vec2 {
     }
 }
 
+# Another syntax option for traits that I just thought of:
+trait Add<T, U, R> {
+    fun add(T, U) -> R
+}
+# This way we support traits with multiple type arguments
+instance Add<Vec2, Meters, Vec2> {
+    # Probably called as add(a,b)
+    fun add(a: Vec2, b: Meters) -> Vec2 {
+        Vec2 {
+            x: a.x + b
+            y: a.y + b
+        }
+    }
+}
+
 # For multiple outputs from one file, we could have separate entry points within one codebase:
 fun main_client()
     print("Running client")
