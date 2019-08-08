@@ -10,7 +10,9 @@ I'm not certain about doing a client-server model with different start points. I
 `declare ConsoleIO console`
 
 `fun test{console}() {`
+
   `console.print "hello world"`
+
 `}`
 
 `bind console main test`
@@ -18,47 +20,68 @@ I'm not certain about doing a client-server model with different start points. I
 
 And then in the project build file would look something like this:
 
-`'`
+
 `[project.program]`
+
 `IOMonads = console`
+
 `target = llvm`
-`'`
+
 
 to compile into a simple hello world program, but if you want a web server with a console you might have:
 
 
 `declare ConsoleIO console`
+
 `declare WebIO webpage`
+
 `declare State text`
+
 `fun read{console, textToPrint}() {`
+
   `while true {`
+
     `textToPrint.update console.readln`
+
   `}`
+
 `}`
 
 `fun display{webpage, text}() {`
+
   `webpage.print ("<p>" + textToPrint.get "<\p>")`
+
 `}`
 
 `fun refresh{webpage, text}() {`
+
   `webpage.DOM.clear`
+
   `webpage.print ("<p>" + textToPrint.get "<\p>")`
+
 `}`
 
 `bind webpage main display`
+
 `bind console main read`
+
 `bind text update refresh`
 
 The project build file would look like this:
 
 
 `[project.server]`
+
 `IOMonads = console, text`
+
 `target = llvm`
 
 `[project.client]`
+
 `IOMonads = webpage`
+
 `target = wasm`
+
 `link = server : 'https'`
 
 
